@@ -54,7 +54,7 @@ Aplicación web premium para el seguimiento de tus series de televisión preferi
 ## ⚙️ Tecnologías Utilizadas
 
 *   **Entorno:** Node.js
-*   **Servidor Web:** Express.js
+*   **Servidor Web:** Express.js 5
 *   **Motor de Plantillas:** EJS
 *   **Estilos:** Bootstrap 5.3 (Modo Oscuro nativo por defecto) + Extensión de Colores Local
 *   **Base de Datos:** SQLite (mediante `better-sqlite3` síncrono)
