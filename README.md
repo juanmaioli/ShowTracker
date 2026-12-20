@@ -53,11 +53,11 @@ Aplicación web premium para el seguimiento de tus series de televisión preferi
 
 ## ⚙️ Tecnologías Utilizadas
 
-*   **Entorno:** Node.js
+*   **Entorno:** Bun
 *   **Servidor Web:** Express.js 5
 *   **Motor de Plantillas:** EJS
 *   **Estilos:** Bootstrap 5.3 (Modo Oscuro nativo por defecto) + Extensión de Colores Local
-*   **Base de Datos:** SQLite (mediante `better-sqlite3` síncrono)
+*   **Base de Datos:** SQLite (mediante `bun:sqlite` nativo y síncrono)
 *   **Peticiones HTTP:** Axios
 
 ---
@@ -67,10 +67,10 @@ Aplicación web premium para el seguimiento de tus series de televisión preferi
 1.  **Clonar el repositorio** o situarte en el directorio del proyecto.
 2.  **Instalar dependencias:**
     ```bash
-    npm install
+    bun install
     ```
 3.  **Configurar Variables de Entorno:**
-    Crea un archivo `.env` en la raíz del proyecto con la siguiente estructura:
+    Creá un archivo `.env` en la raíz del proyecto con la siguiente estructura:
     ```env
     PORT=3000
     DATABASE_URL=db/showtracker.db
@@ -82,12 +82,17 @@ Aplicación web premium para el seguimiento de tus series de televisión preferi
 4.  **Inicializar la Base de Datos:**
     Si decidiste no utilizar la base de datos de ejemplo, ejecutá:
     ```bash
-    node db/init.js
+    bun db/init.js
     ```
-5.  **Iniciar Servidor en Desarrollo:**
-    ```bash
-    npm run dev
-    ```
+5.  **Iniciar Servidor:**
+    - En desarrollo (con recarga automática):
+      ```bash
+      bun dev
+      ```
+    - En producción:
+      ```bash
+      bun start
+      ```
     La aplicación estará disponible en `http://localhost:3000`.
 
 ---

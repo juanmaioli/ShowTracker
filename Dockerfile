@@ -1,25 +1,16 @@
-FROM node:22-alpine AS builder
-
-# Instalar herramientas de compilación para dependencias nativas (better-sqlite3)
-RUN apk add --no-cache build-base python3
+FROM oven/bun:1-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY package.json bun.lock ./
 
-# Instalar dependencias
-RUN npm ci
+# Instalar dependencias de producción
+RUN bun install --frozen-lockfile --production
 
-# Etapa final de ejecución
-FROM node:22-alpine AS runner
-
-WORKDIR /app
-
-# Copiar dependencias ya compiladas y código fuente
-COPY --from=builder /app/node_modules ./node_modules
+# Copiar código fuente
 COPY . .
 
-# Crear directorio para la base de datos SQLite y asignar permisos adecuados
+# Crear directorio para la base de datos SQLite
 RUN mkdir -p db
 
 ENV PORT=3000
@@ -27,4 +18,4 @@ ENV NODE_ENV=production
 
 EXPOSE 3000
 
-CMD ["npm", "start"]
+CMD ["bun", "app.js"]

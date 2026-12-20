@@ -1,13 +1,13 @@
-const Database = require('better-sqlite3');
+const { Database } = require('bun:sqlite');
 const path = require('path');
 require('dotenv').config();
 
 const dbPath = path.resolve(process.env.DATABASE_URL || 'db/showtracker.db');
 
-// Asegurar que la base de datos se inicializa de forma síncrona
-const db = new Database(dbPath, process.env.DB_VERBOSE === 'true' ? { verbose: console.log } : {});
+// Inicializar la base de datos SQLite nativa de Bun de forma síncrona
+const db = new Database(dbPath);
 
 // Habilitar claves foráneas
-db.pragma('foreign_keys = ON');
+db.exec('PRAGMA foreign_keys = ON');
 
 module.exports = db;
