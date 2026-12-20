@@ -3,7 +3,7 @@ const express = require('express');
 const path = require('path');
 const fs = require('fs');
 const https = require('https');
-const { initDb } = require('./db/init');
+const { initDb } = require('./database/init');
 
 const app = express();
 const PORT = process.env.PORT || 3000;

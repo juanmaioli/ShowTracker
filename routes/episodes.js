@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const db = require('../db/connection');
+const db = require('../database/connection');
 
 // Alternar estado visto/no visto de un episodio
 router.post('/toggle-watched', (req, res) => {

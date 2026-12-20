@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const db = require('../db/connection');
+const db = require('../database/connection');
 const { searchSeries, getSeriesExtended } = require('../services/tvdb');
 const { downloadSeriesImage } = require('../services/downloader');
 

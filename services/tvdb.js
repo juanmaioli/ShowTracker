@@ -1,5 +1,5 @@
 const axios = require('axios');
-const db = require('../db/connection');
+const db = require('../database/connection');
 
 const BASE_URL = 'https://api4.thetvdb.com/v4';
 

@@ -82,7 +82,7 @@ Aplicación web premium para el seguimiento de tus series de televisión preferi
 4.  **Inicializar la Base de Datos:**
     Si decidiste no utilizar la base de datos de ejemplo, ejecutá:
     ```bash
-    bun db/init.js
+    bun database/init.js
     ```
 5.  **Iniciar Servidor:**
     - En desarrollo (con recarga automática):
@@ -129,10 +129,11 @@ El archivo `compose.yml` define dos volúmenes nombrados para evitar la pérdida
 ├── package.json         # Dependencias y scripts del proyecto
 ├── .env                 # Variables de entorno (excluido de git)
 ├── .gitignore           # Archivos omitidos en el control de versiones
+├── database/
+│   ├── connection.js    # Conexión síncrona a SQLite (bun:sqlite)
+│   └── init.js          # Creación inicial de tablas e índices
 ├── db/
-│   ├── connection.js    # Conexión síncrona a SQLite
-│   ├── init.js          # Creación inicial de tablas e índices
-│   └── showtracker.db   # Archivo físico de la DB (excluido de git)
+│   └── showtracker.db   # Archivo físico de la DB (volumen persistente, excluido de git)
 ├── routes/
 │   ├── index.js         # Ruta del panel principal
 │   ├── series.js        # Rutas de búsqueda y seguimiento de series
